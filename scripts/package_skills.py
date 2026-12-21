@@ -33,6 +33,23 @@ RESOURCES = {
         "THIRD_PARTY_NOTICES.md",
         "LICENSE.upstream.txt",
     ),
+    "three-man-build": (
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/control-file.md",
+        "assets/playbook.md",
+        "references/build-and-review.md",
+        "references/builder-setup.md",
+        "references/crew-and-relay.md",
+        "references/critic.md",
+        "references/design-and-plan.md",
+        "references/evaluation.md",
+        "references/evidence.md",
+        "references/ideas-and-spikes.md",
+        "references/presentation.md",
+        "references/recon.md",
+        "references/retro.md",
+    ),
 }
 
 
@@ -168,7 +185,7 @@ def build(check: bool) -> None:
     for name in RESOURCES:
         if (out / f"{name}.zip").read_bytes() != (out / f"{name}.skill").read_bytes():
             raise ValueError(f"ZIP and .skill copies differ for {name}")
-    print("PASS: two skills; source/package parity; private-state checks; ZIP/.skill parity.")
+    print("PASS: three skills; source/package parity; private-state checks; ZIP/.skill parity.")
     print("Not tested: installation or execution in any destination AI product.")
 
 

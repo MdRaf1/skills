@@ -23,7 +23,7 @@ Cloning a catalog does not register its skills with every AI tool. Installing in
 
 ## Claude Code plugin marketplace
 
-[`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json) makes this repository a Claude Code plugin marketplace named `mdraf1-skills`. It lists two plugins, `continue-work` and `reuse-scout`, each exposing exactly one skill from the root `skills/` directory.
+[`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json) makes this repository a Claude Code plugin marketplace named `mdraf1-skills`. It lists `continue-work`, `reuse-scout` and `three-man-build`, each exposing exactly one skill from the root `skills/` directory, plus `three-man-builder`, a self-contained plugin in `plugins/three-man-builder/` with two skills and two hooks.
 
 ```text
 /plugin marketplace add MdRaf1/skills
