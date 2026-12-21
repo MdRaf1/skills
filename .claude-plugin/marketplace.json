@@ -5,7 +5,7 @@
     "url": "https://github.com/MdRaf1"
   },
   "metadata": {
-    "description": "Skills for AI coding assistants: continue a dead session from its transcript, and scout reusable foundations before building."
+    "description": "Skills for AI coding assistants: continue a dead session from its transcript, scout reusable foundations before building, and run a human, builder and critic crew for hackathons and take-homes."
   },
   "plugins": [
     {
@@ -27,6 +27,26 @@
       "skills": ["./skills/reuse-scout"],
       "category": "productivity",
       "keywords": ["research", "reuse", "dependencies", "search"],
+      "homepage": "https://github.com/MdRaf1/skills",
+      "repository": "https://github.com/MdRaf1/skills"
+    },
+    {
+      "name": "three-man-build",
+      "description": "Lead a build-to-apply project with a human decider, a builder agent on another model and a critic from a third model family: rules and recon, ideas, spikes, design, plan and build, evaluation, presentation, submission and retro.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/three-man-build"],
+      "category": "productivity",
+      "keywords": ["hackathon", "take-home", "planner-executor", "multi-agent", "review"],
+      "homepage": "https://github.com/MdRaf1/skills",
+      "repository": "https://github.com/MdRaf1/skills"
+    },
+    {
+      "name": "three-man-builder",
+      "description": "Builder side of the three-man method: a builder protocol with raw-output reports, a read-only critic seat, and hooks that stop false 'done' claims and weakened tests.",
+      "source": "./plugins/three-man-builder",
+      "category": "productivity",
+      "keywords": ["builder", "verification", "tests", "hooks"],
       "homepage": "https://github.com/MdRaf1/skills",
       "repository": "https://github.com/MdRaf1/skills"
     }

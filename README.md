@@ -1,11 +1,13 @@
 # Skills
 
-Two skills for AI coding assistants and chat tools.
+Three skills and one Claude Code plugin for AI coding assistants and chat tools.
 
 | Skill | What it does |
 |---|---|
 | [**reuse-scout**](skills/reuse-scout/SKILL.md) | Finds existing projects, libraries, and tools before you build. Compares options and explains what still needs custom work. |
 | [**continue-work**](skills/continue-work/SKILL.md) | Continues a dead session in a fresh one. Reads the old session's transcript from disk, checks it against the files, and carries on without you restating anything. |
+| [**three-man-build**](skills/three-man-build/SKILL.md) | Leads a project you build to win something or to back an application: a hackathon, a take-home, an open-source program. You decide, the AI leads, a builder agent builds, and a critic from another model family reviews. |
+| [**three-man-builder**](plugins/three-man-builder/README.md) (plugin) | The builder's side of that method: a report format with raw command output, a read-only critic mode, and hooks that stop false "done" claims and weakened tests. |
 
 ## Continue any session
 
@@ -34,6 +36,28 @@ What to expect:
 - Transcripts do not move between machines. Before switching machine, run `/continue-work handoff` and carry `.scratch/` across privately. See [setup and daily use](skills/continue-work/references/SETUP.md#moving-to-another-machine-or-tool).
 - It gets close to the old conversation, not identical. Reasoning the old session never recorded cannot be recovered, and uncertain pushes, deployments, or payments are verified rather than repeated.
 
+## Run a three-man build
+
+I use this for hackathons, internship take-homes and contribution programs. There are four seats:
+
+| Seat | Who | Job |
+|---|---|---|
+| Decider | You | Pick the idea, approve the design, sign every claim, submit |
+| Lead | Claude in a chat app, with the three-man-build skill | Research, design, plans, builder prompts, reviews, video and copy |
+| Builder | Claude Code with the three-man-builder plugin, on any model | Spikes and the build, reported with raw output |
+| Critic | An agent from a third model family | Reviews uploaded files at up to five checkpoints |
+
+The lead skill is written for my own setup: it calls the decider Rafi and keeps project files in Google Drive. Change those parts to fit yours.
+
+Set up the builder inside Claude Code:
+
+```text
+/plugin marketplace add MdRaf1/skills
+/plugin install three-man-builder@mdraf1-skills
+```
+
+Its two hooks do nothing until a project has a `.three-man/` folder. The [plugin README](plugins/three-man-builder/README.md) explains the gate files and the hooks' limits.
+
 ## Download
 
 Get ready-to-upload packages from **[Releases](https://github.com/MdRaf1/skills/releases/latest)**:
@@ -55,6 +79,8 @@ This repository is a Claude Code plugin marketplace. Each skill is its own plugi
 /plugin marketplace add MdRaf1/skills
 /plugin install continue-work@mdraf1-skills
 /plugin install reuse-scout@mdraf1-skills
+/plugin install three-man-build@mdraf1-skills
+/plugin install three-man-builder@mdraf1-skills
 ```
 
 On Claude Code 2.1.275 or later, one line adds the marketplace and installs a plugin:
@@ -110,6 +136,7 @@ A web chat cannot read session transcripts on your computer. There, Continue Wor
 
 - **Claude Code:** `/reuse-scout` or `/continue-work` for a copied skill folder; `/reuse-scout:reuse-scout` or `/continue-work:continue-work` for a marketplace plugin install.
 - **Codex:** `$reuse-scout` or `$continue-work`.
+- **Three-man Build:** upload it to the chat app where the lead works, then share the target, such as a hackathon link. See [Run a three-man build](#run-a-three-man-build).
 - **Other tools:** use the invocation instructions reported during setup or in the [guide](docs/INSTALLATION.md).
 
 After loading **Reuse Scout**, ask:
@@ -123,3 +150,4 @@ For **Continue Work**, see [Continue any session](#continue-any-session) above. 
 - [Detailed installation, usage, and package-building guide](docs/INSTALLATION.md)
 - [Continue Work setup and daily use](skills/continue-work/references/SETUP.md)
 - [Reuse Scout attribution and upstream MIT notice](skills/reuse-scout/THIRD_PARTY_NOTICES.md)
+- [three-man-builder setup, hooks and the hefesto MIT notice](plugins/three-man-builder/README.md)

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Three-man Build"
+  short_description: "Lead a human, a builder agent and a critic to win hackathons and take-homes"

@@ -15,9 +15,15 @@ class MarketplaceTest(unittest.TestCase):
         self.assertEqual(self.manifest["name"], "mdraf1-skills")
         self.assertTrue(self.manifest["owner"]["name"])
 
+    def skill_plugins(self):
+        return [p for p in self.manifest["plugins"] if p["source"] == "./"]
+
+    def bundled_plugins(self):
+        return [p for p in self.manifest["plugins"] if p["source"] != "./"]
+
     def test_one_plugin_per_skill(self):
         on_disk = {p.name for p in (ROOT / "skills").iterdir() if p.is_dir()}
-        plugins = self.manifest["plugins"]
+        plugins = self.skill_plugins()
         self.assertEqual({p["name"] for p in plugins}, on_disk)
         self.assertEqual(len(plugins), len(on_disk))
         for plugin in plugins:
@@ -29,6 +35,33 @@ class MarketplaceTest(unittest.TestCase):
             self.assertTrue((ROOT / "skills" / name / "SKILL.md").is_file())
             # The version comes from the root plugin.json, the single source of truth.
             self.assertNotIn("version", plugin)
+
+    def test_bundled_plugins(self):
+        """Plugins with hooks live in plugins/<name>/ with their own manifest, which holds the version."""
+        on_disk = {p.name for p in (ROOT / "plugins").iterdir() if p.is_dir()} if (ROOT / "plugins").is_dir() else set()
+        plugins = self.bundled_plugins()
+        self.assertEqual({p["name"] for p in plugins}, on_disk)
+        names = [p["name"] for p in self.manifest["plugins"]]
+        self.assertEqual(len(names), len(set(names)))
+        for plugin in plugins:
+            name = plugin["name"]
+            self.assertEqual(plugin["source"], f"./plugins/{name}")
+            self.assertTrue(plugin["description"])
+            self.assertNotIn("version", plugin)
+            folder = ROOT / "plugins" / name
+            manifest = json.loads((folder / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+            self.assertEqual(manifest["name"], name)
+            self.assertRegex(manifest.get("version", ""), r"^\d+\.\d+\.\d+$")
+            for skill in (folder / "skills").iterdir():
+                self.assertTrue((skill / "SKILL.md").is_file(), skill)
+            hooks = folder / "hooks" / "hooks.json"
+            if hooks.exists():
+                config = json.loads(hooks.read_text(encoding="utf-8"))
+                for entries in config["hooks"].values():
+                    for entry in entries:
+                        for hook in entry["hooks"]:
+                            script = hook["command"].split("${CLAUDE_PLUGIN_ROOT}/", 1)[1].split('"')[0]
+                            self.assertTrue((folder / script).is_file(), script)
 
 
 if __name__ == "__main__":
