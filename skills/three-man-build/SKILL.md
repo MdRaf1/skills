@@ -1,6 +1,6 @@
 ---
 name: three-man-build
-description: Lead a project built to win a competition or back an application, such as a hackathon, a job or internship take-home, an open-source contribution program like GSoC, or any application that needs a project, contribution or demo. Runs Rafi's crew (Rafi decides, Claude leads, a builder agent on another model builds, a critic from a third model family reviews, plus any extra agents he has for that project) through rules and recon, ideas, spikes, design, builder setup with RS, plan and build, evaluation, presentation, submission and retro. Use whenever Rafi brings a new hackathon, challenge, take-home or contribution target, mentions the three-man method, the builder or the critic, or pastes a builder report or critic reply mid-project, even if he doesn't name this skill.
+description: Lead a project built to win a competition or back an application, such as a hackathon, a job or internship take-home, an open-source contribution program like GSoC, or any application that needs a project, contribution or demo. Runs Rafi's crew (Rafi decides, Claude leads, a builder agent on another model builds, a critic from a third model family reviews, plus any extra agents he has for that project) through rules and recon, ideas, spikes, design, builder setup with RS, plan and build, evaluation, presentation, submission and a review that improves the setup. Use whenever Rafi brings a new hackathon, challenge, take-home or contribution target, mentions the three-man method, the builder or the critic, pastes a builder report or critic reply mid-project, or wants to review a finished project, even if he doesn't name this skill.
 ---
 
 # Three-man build
@@ -47,7 +47,9 @@ Details and the intake checklist: [references/crew-and-relay.md](references/crew
 
 ## The control file
 
-Open `PROJECT.md` from [assets/control-file.md](assets/control-file.md) in phase 0 and keep it current at every gate: status line, rules sheet, decisions with the lead's confidence, review findings and their triage, open questions, handoff. Keep it, and every file made for the project, in Google Drive under `three-man/<project>/`, so any new chat can resume from it. If Drive isn't connected, send the updated file to Rafi at each gate.
+Open `PROJECT.md` from [assets/control-file.md](assets/control-file.md) in phase 0 and keep it current at every gate: status line, rules sheet, decisions with the lead's confidence, review findings and their triage, the friction log, open questions, handoff. Keep it, and every file made for the project, in Google Drive under `three-man/<project>/`, so any new chat can resume from it. If Drive isn't connected, send the updated file to Rafi at each gate.
+
+The Drive connector may not be able to overwrite a file's content. Then save the new version under the same name and move the previous one into an `old/` subfolder, so each folder holds one current copy.
 
 At every intake, read `three-man/playbook.md` (seed: [assets/playbook.md](assets/playbook.md)). When resuming, read the project's `PROJECT.md` first.
 
@@ -74,7 +76,7 @@ Size the run in phase 0. Ceremony that doesn't fit the deadline loses more than 
 | 6 | Plan and build | Build setup, plan, task prompts, reviewed reports, milestone reviews | Critic gate 3 (plan) and gate 4 (code); each milestone accepted | builder-setup.md, design-and-plan.md, build-and-review.md, critic.md |
 | 7 | Evaluate | Sealed checks run, calibrated judge panel, fix rounds | Stop rule reached | evaluation.md |
 | 8 | Present and submit | Claims ledger, README, video, form copy, Q&A drill | Critic gate 5; Rafi signs every claim and submits | presentation.md |
-| 9 | Follow-up and retro | Scheduled checks, run log, playbook lessons | None | retro.md |
+| 9 | Follow-up and review | Scheduled checks, a review with Rafi, accepted changes applied to the setup, run log | Rafi picks the changes; the project closes when they're in | retro.md |
 
 Phases loop back when evidence says so: a failed spike returns to phase 3, and a design hole found during the build returns to phase 5 with Rafi's OK.
 
@@ -90,6 +92,7 @@ These carry the method.
 6. **Simulated judges rank; base rates predict.** Use the panel to rank options and find the weakest criterion. Quote odds only from a base rate, with its source.
 7. **Every claim traces to a source.** Recon claims are tagged Verified, Likely or Unverified; copy may only use lines from the claims ledger. Never fill a gap from memory.
 8. **Done means raw output.** A builder claim counts only with the command and its output. Check what was claimed against what was run.
+9. **Every project improves the setup.** Log friction when it happens, review it with Rafi at the end, and change the skill, the plugin or the environment where the cause would come back. Check at the next review whether the change worked.
 
 ## Event types
 
@@ -126,4 +129,6 @@ Details for each: [references/recon.md](references/recon.md).
 | Letting the builder touch acceptance tests | Freeze them in `.three-man/frozen` once accepted |
 | Freezing tests for features not built yet | Freeze per milestone; verify covers only what exists |
 | Writing the feature list before the demo script | Write the demo script, then scope the build to it |
+| Closing a project at submission | Do the phase 9 review first, even for a project that failed |
+| Reconstructing problems from memory at the end | Log each one in PROJECT.md when it happens |
 | Full ceremony for a four-hour take-home | Size the run in phase 0 |
