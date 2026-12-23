@@ -3,7 +3,7 @@
 Read at every intake. One line per lesson, tagged with its phase. Keep a lesson only if a future run would plausibly repeat the mistake.
 
 ## Lessons
-- [2 setup] A provider switcher (CC Switch) once rewrote ~/.claude/settings.json and dropped hooks, plugins and the effort level. Back up settings before switching and check them after.
+- [2 setup] A provider switcher (CC Switch) once rewrote ~/.claude/settings.json and dropped hooks, plugins and the effort level. Pick the gateway before installing any plugin, and check settings after every later switch.
 - [2 setup] Tool search may not work through a third-party gateway, so name every skill in task prompts.
 - [2 setup] Interactive CLI steps (project generators, logins) are the human's; agents can't run them.
 - [6 build] A wiped home folder lost local-only work. Push to a private remote early and keep planning docs backed up outside the machine.

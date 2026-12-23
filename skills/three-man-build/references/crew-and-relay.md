@@ -28,10 +28,11 @@ Phase N of 9: <name>. <what just finished, one line>
 Next: <exactly what to paste back or reply>
 ```
 
-- One step per message. The numbered lines are parts of that one step (one setup block, one paste, one decision). Then stop and wait for his reply.
+- One step per message. The numbered lines are parts of that one step (one setup list, one paste, one decision). Then stop and wait for his reply.
 - Give time estimates in minutes or hours, for whoever does the step.
 - Errors: state the cause and the fix, without alarm words.
 - Only hand him what must be pasted, installed, recorded, typed under his name or approved. Do the browser steps yourself.
+- For installs, give names only (builder-setup.md). He knows how to install things and will ask if he wants steps.
 
 ## Builder prompts
 
