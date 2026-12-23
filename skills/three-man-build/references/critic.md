@@ -71,7 +71,7 @@ For each finding:
 3. **Look hardest where it disagrees** with the lead's earlier view. That disagreement is what the critic is for. Agreement is weak confirmation.
 4. **One rebuttal at most.** Send only the disputed findings with the evidence and ask: "Does this evidence change your finding? Per item: keep or withdraw, with one line why." Then decide. There is no second round.
 
-For the retro, count accepted findings per source: critic, fresh subagents, builder, judge panel, extra agents.
+For the project review, count accepted findings per source: critic, fresh subagents, builder, judge panel, extra agents.
 
 ## Fallback
 

@@ -12,5 +12,11 @@ Read at every intake. One line per lesson, tagged with its phase. Keep a lesson 
 - [8 present] An insider's real numbers, quoted anonymously with their approval, made the impact case concrete.
 - [8 present] Test the install link on a second clean site before submitting.
 
+## Setup changes
+From project reviews. Check every "watching" row at the next review.
+
+| Date | Change | Why | Check | Status (watching / kept / revised / reverted) |
+|---|---|---|---|---|
+
 ## Runs
 (One entry per project; template in references/retro.md.)

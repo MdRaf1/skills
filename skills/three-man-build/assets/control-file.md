@@ -33,6 +33,10 @@ Odds estimate: <n in m> for <prize> (source, tag)
 | Gate | Source | Finding | Triage (Accept / Dismiss / Rafi) | Fix or reason |
 |---|---|---|---|---|
 
+## Friction log
+| Phase | What happened (good or bad) | Time lost |
+|---|---|---|
+
 ## Open questions
 -
 

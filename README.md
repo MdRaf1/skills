@@ -49,6 +49,8 @@ I use this for hackathons, internship take-homes and contribution programs. Ther
 
 If you have more agents, the lead asks for each one's model family and whether it can access the project repo, then gives it one job, such as research, a parallel spike or an install test. The list applies to that project only.
 
+Each project ends with a review: what went wrong, what was slow and what to change. You pick the changes, and the lead applies them to the setup and checks at the next review whether they helped.
+
 The lead skill is written for my own setup: it calls the decider Rafi and keeps project files in Google Drive. Change those parts to fit yours.
 
 Set up the builder inside Claude Code:
