@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "mdraf1-skills",
-  "version": "2.3.0",
-  "description": "Continue a dead session from its transcript and checkpoint, scout reusable foundations before building, and lead a human, builder and critic crew through build-to-apply projects."
+  "version": "2.4.0",
+  "description": "Continue a dead session from its transcript and checkpoint, scout reusable foundations before building, and lead a human, builder and critic crew through build-to-apply projects. Also write academic CVs, cover, motivation and recommendation letters and SOPs."
 }

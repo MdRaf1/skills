@@ -1,6 +1,6 @@
 # Skills
 
-Three skills and one Claude Code plugin for AI coding assistants and chat tools.
+Eight skills and one Claude Code plugin for AI coding assistants and chat tools.
 
 | Skill | What it does |
 |---|---|
@@ -8,6 +8,18 @@ Three skills and one Claude Code plugin for AI coding assistants and chat tools.
 | [**continue-work**](skills/continue-work/SKILL.md) | Continues a dead session in a fresh one. Reads the old session's transcript from disk, checks it against the files, and carries on without you restating anything. |
 | [**three-man-build**](skills/three-man-build/SKILL.md) | Leads a project you build to win something or to back an application: a hackathon, a take-home, an open-source program. You decide, the AI leads, a builder agent builds, and a critic from another model family reviews. |
 | [**three-man-builder**](plugins/three-man-builder/README.md) (plugin) | The builder's side of that method: a report format with raw command output, a read-only critic mode, and hooks that stop false "done" claims and weakened tests. |
+
+### Application writing
+
+For scholarship, university and job applications. They work from your own files and never invent a fact. When a piece of work is finished, a skill may offer to turn what it learned into a pull request here. Nothing is sent without your approval, personal details are left out, and the maintainer decides what gets merged.
+
+| Skill | What it does |
+|---|---|
+| [**academic-cv**](skills/academic-cv/SKILL.md) | Builds or reviews an academic CV in the programme's required format, consistent with your other documents. |
+| [**cover-letter**](skills/cover-letter/SKILL.md) | Writes a short, specific cover letter that maps your evidence to the role. |
+| [**motivation-letter**](skills/motivation-letter/SKILL.md) | Writes or reviews a scholarship motivation letter and exports a PDF to sign. Works best with sop-writer. |
+| [**recommendation-letter**](skills/recommendation-letter/SKILL.md) | Briefs a referee, reviews a finished letter, or drafts one only when the referee asks. |
+| [**sop-writer**](skills/sop-writer/SKILL.md) | Writes or scores a Statement of Purpose or scholarship essay. |
 
 ## Continue any session
 
@@ -85,6 +97,11 @@ This repository is a Claude Code plugin marketplace. Each skill is its own plugi
 /plugin install reuse-scout@mdraf1-skills
 /plugin install three-man-build@mdraf1-skills
 /plugin install three-man-builder@mdraf1-skills
+/plugin install academic-cv@mdraf1-skills
+/plugin install cover-letter@mdraf1-skills
+/plugin install motivation-letter@mdraf1-skills
+/plugin install recommendation-letter@mdraf1-skills
+/plugin install sop-writer@mdraf1-skills
 ```
 
 On Claude Code 2.1.275 or later, one line adds the marketplace and installs a plugin:
@@ -154,4 +171,5 @@ For **Continue Work**, see [Continue any session](#continue-any-session) above. 
 - [Detailed installation, usage, and package-building guide](docs/INSTALLATION.md)
 - [Continue Work setup and daily use](skills/continue-work/references/SETUP.md)
 - [Reuse Scout attribution and upstream MIT notice](skills/reuse-scout/THIRD_PARTY_NOTICES.md)
+- [Cover Letter attribution and upstream MIT notice](skills/cover-letter/THIRD_PARTY_NOTICES.md)
 - [three-man-builder setup, hooks and the hefesto MIT notice](plugins/three-man-builder/README.md)

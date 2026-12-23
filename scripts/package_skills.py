@@ -51,6 +51,29 @@ RESOURCES = {
         "references/recon.md",
         "references/retro.md",
     ),
+    "academic-cv": (
+        "SKILL.md",
+        "agents/openai.yaml",
+    ),
+    "cover-letter": (
+        "SKILL.md",
+        "agents/openai.yaml",
+        "templates/cover-letter.md",
+        "THIRD_PARTY_NOTICES.md",
+        "LICENSE.upstream.txt",
+    ),
+    "motivation-letter": (
+        "SKILL.md",
+        "agents/openai.yaml",
+    ),
+    "recommendation-letter": (
+        "SKILL.md",
+        "agents/openai.yaml",
+    ),
+    "sop-writer": (
+        "SKILL.md",
+        "agents/openai.yaml",
+    ),
 }
 
 
@@ -186,7 +209,7 @@ def build(check: bool) -> None:
     for name in RESOURCES:
         if (out / f"{name}.zip").read_bytes() != (out / f"{name}.skill").read_bytes():
             raise ValueError(f"ZIP and .skill copies differ for {name}")
-    print("PASS: three skills; source/package parity; private-state checks; ZIP/.skill parity.")
+    print(f"PASS: {len(RESOURCES)} skills; source/package parity; private-state checks; ZIP/.skill parity.")
     print("Not tested: installation or execution in any destination AI product.")
 
 

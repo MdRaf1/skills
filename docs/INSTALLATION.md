@@ -16,14 +16,14 @@ git clone https://github.com/MdRaf1/skills.git
 | `skills/<name>/` folder | Native installation in a CLI or IDE agent. Copy the whole folder, including supporting resources such as `scripts/`. |
 | `<name>.zip` | Upload to a host that accepts a skill ZIP, such as Claude.ai. |
 | `<name>.skill` | The same ZIP bytes with a different extension. Use it only when your host accepts that filename type. |
-| `skills-plugin.zip` | Both skills packaged with a portable root `plugin.json`, for compatible plugin installation/distribution workflows. |
+| `skills-plugin.zip` | All the skills packaged with a portable root `plugin.json`, for compatible plugin installation/distribution workflows. |
 | `SKILL.md` text | Upload/paste as instructions when native skill installation is unavailable. Supply referenced files separately when needed. |
 
 Cloning a catalog does not register its skills with every AI tool. Installing instructions does not install browsing tools, grant repository access, or carry permissions between sessions.
 
 ## Claude Code plugin marketplace
 
-[`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json) makes this repository a Claude Code plugin marketplace named `mdraf1-skills`. It lists `continue-work`, `reuse-scout` and `three-man-build`, each exposing exactly one skill from the root `skills/` directory, plus `three-man-builder`, a self-contained plugin in `plugins/three-man-builder/` with two skills and two hooks.
+[`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json) makes this repository a Claude Code plugin marketplace named `mdraf1-skills`. It lists `continue-work`, `reuse-scout`, `three-man-build`, `academic-cv`, `cover-letter`, `motivation-letter`, `recommendation-letter` and `sop-writer`, each exposing exactly one skill from the root `skills/` directory, plus `three-man-builder`, a self-contained plugin in `plugins/three-man-builder/` with two skills and two hooks.
 
 ```text
 /plugin marketplace add MdRaf1/skills
@@ -34,7 +34,7 @@ Cloning a catalog does not register its skills with every AI tool. Installing in
 Claude Code 2.1.275 and later also accepts the one-step form `/plugin install <name> --marketplace MdRaf1/skills`. The same commands work in a terminal as `claude plugin marketplace add MdRaf1/skills` and `claude plugin install <name>@mdraf1-skills`.
 
 - **Invocation.** Plugin skills are namespaced: `/continue-work:continue-work` and `/reuse-scout:reuse-scout`. The plain `/continue-work` form belongs to a copied skill folder (next section). Avoid installing the same skill both ways.
-- **Updates.** `/plugin marketplace update mdraf1-skills`, then `/plugin update <name>@mdraf1-skills`. Both plugins take their version from the root [`plugin.json`](../plugin.json), so an update is offered only after that version is raised.
+- **Updates.** `/plugin marketplace update mdraf1-skills`, then `/plugin update <name>@mdraf1-skills`. The skill plugins take their version from the root [`plugin.json`](../plugin.json), so an update is offered only after that version is raised.
 - **Scope.** A plugin install copies the repository into Claude Code's plugin cache; it does not add files to your project. Continue Work's optional checkpoint rules still need the one-time project setup in its [setup guide](../skills/continue-work/references/SETUP.md).
 
 This marketplace is specific to Claude Code. Other hosts use the folders and archives described below.
@@ -177,12 +177,18 @@ python -I scripts/package_skills.py
 python -I scripts/package_skills.py --check
 ```
 
-Use `python3` if that is your platform's Python 3 command. The first line runs the transcript reader's tests, which use synthetic transcripts only. The builder generates five archives in the **ignored local `dist/` directory**. `--check` verifies existing packages without rewriting them; on a fresh clone, build first.
+Use `python3` if that is your platform's Python 3 command. The first line runs the transcript reader's tests, which use synthetic transcripts only. The builder generates a `.zip` and a `.skill` for each skill, plus `skills-plugin.zip`, in the **ignored local `dist/` directory**. `--check` verifies existing packages without rewriting them; on a fresh clone, build first.
 
 Upload these generated files as GitHub Release assets:
 
 - `continue-work.zip` and `continue-work.skill`
 - `reuse-scout.zip` and `reuse-scout.skill`
+- `three-man-build.zip` and `three-man-build.skill`
+- `academic-cv.zip` and `academic-cv.skill`
+- `cover-letter.zip` and `cover-letter.skill`
+- `motivation-letter.zip` and `motivation-letter.skill`
+- `recommendation-letter.zip` and `recommendation-letter.skill`
+- `sop-writer.zip` and `sop-writer.skill`
 - `skills-plugin.zip`
 
 The Claude Code marketplace needs no build step: it serves the source folders straight from the repository. When adding, renaming, or removing a skill, update `.claude-plugin/marketplace.json` as well as the builder's allowlist; `tests/test_marketplace.py` fails if the marketplace and `skills/` disagree. Raise `version` in `plugin.json` with every release, otherwise installed plugins are not offered the update.

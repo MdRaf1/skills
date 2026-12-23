@@ -1,0 +1,3 @@
+interface:
+  display_name: "Recommendation Letter"
+  short_description: "Brief a referee, review a letter, or draft one on request"

@@ -5,7 +5,7 @@
     "url": "https://github.com/MdRaf1"
   },
   "metadata": {
-    "description": "Skills for AI coding assistants: continue a dead session from its transcript, scout reusable foundations before building, and run a human, builder and critic crew for hackathons and take-homes."
+    "description": "Skills for AI coding assistants: continue a dead session from its transcript, scout reusable foundations before building, and run a human, builder and critic crew for hackathons and take-homes. Plus application writing: academic CV, cover letter, motivation letter, recommendation letter and SOP."
   },
   "plugins": [
     {
@@ -38,6 +38,61 @@
       "skills": ["./skills/three-man-build"],
       "category": "productivity",
       "keywords": ["hackathon", "take-home", "planner-executor", "multi-agent", "review"],
+      "homepage": "https://github.com/MdRaf1/skills",
+      "repository": "https://github.com/MdRaf1/skills"
+    },
+    {
+      "name": "academic-cv",
+      "description": "Write or review an academic CV for a scholarship or university application from the applicant's files, in the programme's required format.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/academic-cv"],
+      "category": "productivity",
+      "keywords": ["cv", "scholarship", "admissions"],
+      "homepage": "https://github.com/MdRaf1/skills",
+      "repository": "https://github.com/MdRaf1/skills"
+    },
+    {
+      "name": "cover-letter",
+      "description": "Write a short, specific cover letter that maps your strongest evidence to what the role needs.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/cover-letter"],
+      "category": "productivity",
+      "keywords": ["cover-letter", "job-application", "writing"],
+      "homepage": "https://github.com/MdRaf1/skills",
+      "repository": "https://github.com/MdRaf1/skills"
+    },
+    {
+      "name": "motivation-letter",
+      "description": "Write or review a scholarship or programme motivation letter from verified evidence, in the call's format. Works best with sop-writer.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/motivation-letter"],
+      "category": "productivity",
+      "keywords": ["motivation-letter", "scholarship", "admissions"],
+      "homepage": "https://github.com/MdRaf1/skills",
+      "repository": "https://github.com/MdRaf1/skills"
+    },
+    {
+      "name": "recommendation-letter",
+      "description": "Brief a referee, review a finished recommendation letter against programme rules, or draft one only at the referee's request.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/recommendation-letter"],
+      "category": "productivity",
+      "keywords": ["recommendation", "referee", "scholarship"],
+      "homepage": "https://github.com/MdRaf1/skills",
+      "repository": "https://github.com/MdRaf1/skills"
+    },
+    {
+      "name": "sop-writer",
+      "description": "Write a new Statement of Purpose or scholarship essay, or score and improve an existing one, using verified evidence.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/sop-writer"],
+      "category": "productivity",
+      "keywords": ["sop", "statement-of-purpose", "admissions"],
       "homepage": "https://github.com/MdRaf1/skills",
       "repository": "https://github.com/MdRaf1/skills"
     },
