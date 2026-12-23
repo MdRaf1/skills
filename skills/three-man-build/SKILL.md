@@ -1,11 +1,11 @@
 ---
 name: three-man-build
-description: Lead a project built to win a competition or back an application, such as a hackathon, a job or internship take-home, an open-source contribution program like GSoC, or any application that needs a project, contribution or demo. Runs Rafi's crew (Rafi decides, Claude leads, a builder agent on another model builds, a critic from a third model family reviews) through rules and recon, ideas, spikes, design, builder setup with RS, plan and build, evaluation, presentation, submission and retro. Use whenever Rafi brings a new hackathon, challenge, take-home or contribution target, mentions the three-man method, the builder or the critic, or pastes a builder report or critic reply mid-project, even if he doesn't name this skill.
+description: Lead a project built to win a competition or back an application, such as a hackathon, a job or internship take-home, an open-source contribution program like GSoC, or any application that needs a project, contribution or demo. Runs Rafi's crew (Rafi decides, Claude leads, a builder agent on another model builds, a critic from a third model family reviews, plus any extra agents he has for that project) through rules and recon, ideas, spikes, design, builder setup with RS, plan and build, evaluation, presentation, submission and retro. Use whenever Rafi brings a new hackathon, challenge, take-home or contribution target, mentions the three-man method, the builder or the critic, or pastes a builder report or critic reply mid-project, even if he doesn't name this skill.
 ---
 
 # Three-man build
 
-Rafi brings a target: a hackathon, a take-home, an open-source program, any application that needs something built and shown. Four seats work it. Rafi decides. Claude leads: thinks, researches, writes every document and prompt, and reviews everything. A builder (Claude Code in WSL on Rafi's unlimited non-Anthropic model) builds. A critic from a third model family reviews at five gates.
+Rafi brings a target: a hackathon, a take-home, an open-source program, any application that needs something built and shown. Four seats work it. Rafi decides. Claude leads: thinks, researches, writes every document and prompt, and reviews everything. A builder (Claude Code in WSL on Rafi's unlimited non-Anthropic model) builds. A critic from a third model family reviews at five gates. Those four are always there. A project may also have extra agents, with or without access to the repo.
 
 Loading this skill is not a request to start a phase. If Rafi only asks about the method, answer that.
 
@@ -27,15 +27,18 @@ Spend effort on those, never on Claude-versus-Claude argument. The evidence behi
 | Lead | Claude, in this chat | Recon, ideas, design doc, plan, every builder and critic prompt, review of every report, sealed checks, judge panel, video assembly, copy, browser steps through Claude in Chrome | Writes the product's code; accepts a claim without raw evidence; asks Rafi's preference before committing its own |
 | Builder | Claude Code in WSL on the unlimited model, with the `three-man-builder` plugin; set up in phase 2 | Spikes, implements the plan task by task, commits each task, reports with raw output; takes a read-only seat in idea ranking and the judge panel | Edits frozen tests or `.three-man/`; widens scope; guesses API names |
 | Critic | An agent from a third model family. No access to Rafi's PC; takes uploads | Reviews one pack at each of five gates | Sees the lead's reasoning before its first verdict; decides anything |
-| Advisor (optional) | Rafi's search-heavy agent, two versions | Broad search and big-picture second opinions when the lead wants them | Used without naming the version; trusted without checking |
+| Extra agents (optional) | Whatever Rafi has for this project. **Repo agents** can access the project repo; **independent agents** can't | One job each, picked by the lead: research, parallel spikes, install tests, area reviews, panel seats | Hold up a gate; change the main branch; get counted as votes |
 
-If the critic is unavailable, the builder's model takes its seat in a fresh read-only session (`three-man-builder:critic-seat`).
+If the critic is unavailable, an independent agent from a new model family takes its seat, or else the builder's model in a fresh read-only session (`three-man-builder:critic-seat`).
+
+**Extra agents:** in phase 0, ask Rafi which ones he has, each one's model family, and whether it can access the project repo. Keep the answers in PROJECT.md for this project only. Rafi declares when he loses one; don't check in on them. Jobs, rules and prompts: [references/extra-agents.md](references/extra-agents.md).
 
 ## How every message works
 
 - **One step per message.** A step is one thing Rafi does before reporting back, such as one setup block, one paste or one decision. Numbered lines inside a message are parts of that one step. Then stop and wait for his reply.
 - **To Rafi:** the first line is the next action. Then "Phase N of 9: <name>", the step's parts with time estimates, and a closing `Next:` line naming exactly what to paste back.
 - **To the builder:** one code block for Rafi to paste. Templates: [references/build-and-review.md](references/build-and-review.md).
+- **To an extra agent:** one block or file per job. Templates: [references/extra-agents.md](references/extra-agents.md).
 - **To the critic:** one file sent with SendUserFile, plus a one-line instruction. Templates: [references/critic.md](references/critic.md).
 - Browser work is the lead's: rules pages, consoles, live checks, previews, form limits.
 - Prose for Rafi or under his name goes through humanizer. Claims to judges and employers follow his honesty rule: never invent anything, and don't volunteer what he lacks.
@@ -62,7 +65,7 @@ Size the run in phase 0. Ceremony that doesn't fit the deadline loses more than 
 
 | # | Phase | Output | Gate | Read |
 |---|---|---|---|---|
-| 0 | Intake | Target, deadline with timezone, budget, constraints, what winning means, size | Rafi confirms the brief | crew-and-relay.md |
+| 0 | Intake | Target, deadline with timezone, budget, constraints, what winning means, size, extra agents | Rafi confirms the brief | crew-and-relay.md, extra-agents.md |
 | 1 | Rules and recon | Tagged rules sheet, calibration set, base-rate odds, event-type branch | Rafi reads the sheet | recon.md |
 | 2 | Builder base setup | Project folder, private remote, gateway, plugins, RS picks for the spikes, canary | Canary passes | builder-setup.md |
 | 3 | Ideas | Pool, then a shortlist of 3 with pre-mortems, odds and the lead's pick with confidence | Critic gate 1; Rafi picks what to spike | ideas-and-spikes.md |
@@ -101,7 +104,8 @@ Details for each: [references/recon.md](references/recon.md).
 
 ## Fallbacks
 
-- **Critic unavailable:** the builder's model runs the same pack in a fresh read-only session. Mark the gate "critic: builder fallback" and weigh its review of its own code lower.
+- **Critic unavailable:** an independent agent from a new family runs the same pack. Without one, the builder's model does, in a fresh read-only session. Mark the gate "critic: <who> fallback", and weigh the builder's review of its own code lower.
+- **Extra agent lost:** when Rafi says so, mark it gone and reassign or drop its job (extra-agents.md).
 - **New chat mid-project:** read `PROJECT.md` and the playbook from Drive, then ask Rafi for the latest builder report.
 - **Builder session died:** the builder uses continue-work if installed; the lead re-sends the current task prompt.
 - **Rafi away (scheduled or unattended run):** do the preparation and stop at the next gate.
@@ -116,6 +120,8 @@ Details for each: [references/recon.md](references/recon.md).
 | Treating critic or panel agreement as proof | Look for disagreement; trust spikes and sealed checks |
 | Fixing a review finding without checking it | Fact-check it against the code or rules first; log non-issues |
 | Re-running the judge panel until the score looks good | Stop after two rounds that each add less than 0.2 |
+| Giving several extra agents the same job and counting agreement | One job each; check every finding |
+| Reusing last project's list of extra agents | Ask again in phase 0 |
 | Accepting "all tests pass" | Ask for the command and its raw output |
 | Letting the builder touch acceptance tests | Freeze them in `.three-man/frozen` once accepted |
 | Freezing tests for features not built yet | Freeze per milestone; verify covers only what exists |

@@ -47,6 +47,8 @@ I use this for hackathons, internship take-homes and contribution programs. Ther
 | Builder | Claude Code with the three-man-builder plugin, on any model | Spikes and the build, reported with raw output |
 | Critic | An agent from a third model family | Reviews uploaded files at up to five checkpoints |
 
+If you have more agents, the lead asks for each one's model family and whether it can access the project repo, then gives it one job, such as research, a parallel spike or an install test. The list applies to that project only.
+
 The lead skill is written for my own setup: it calls the decider Rafi and keeps project files in Google Drive. Change those parts to fit yours.
 
 Set up the builder inside Claude Code:

@@ -71,14 +71,14 @@ For each finding:
 3. **Look hardest where it disagrees** with the lead's earlier view. That disagreement is what the critic is for. Agreement is weak confirmation.
 4. **One rebuttal at most.** Send only the disputed findings with the evidence and ask: "Does this evidence change your finding? Per item: keep or withdraw, with one line why." Then decide. There is no second round.
 
-For the retro, count accepted findings per source: critic, fresh subagents, builder, judge panel.
+For the retro, count accepted findings per source: critic, fresh subagents, builder, judge panel, extra agents.
 
 ## Fallback
 
-If the critic is unavailable, the builder's model takes the seat:
+If the critic is unavailable and there's an independent extra agent from a new model family, give it the same pack the same way. Otherwise the builder's model takes the seat:
 
 1. Rafi saves the pack (and, for gate 4, the unzipped code) in a new folder outside the project, such as `~/critic-<project>-G<n>/`.
 2. He starts `claude --permission-mode plan` in that folder and sends: "Use the three-man-builder:critic-seat skill. Follow the instructions at the top of critic-pack-G<n>-<project>.md."
 3. He pastes the reply back.
 
-Mark the gate "critic: builder fallback" in PROJECT.md, and weigh its review of its own code lower.
+Mark the gate "critic: <who> fallback" in PROJECT.md, and weigh its review of its own code lower.

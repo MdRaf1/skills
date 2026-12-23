@@ -10,6 +10,7 @@ Collect these before any research. Ask only for what you can't find yourself, on
 - **Rafi's time:** hours per day he can give.
 - **Insider access:** people Rafi can ask for real domain numbers or quotes, and whether they may be quoted.
 - **What winning means:** a prize, an interview, a merged PR, a portfolio piece.
+- **Extra agents:** which ones he has for this project, each one's model family, and whether it can access the project repo. The question to ask is in extra-agents.md.
 - **Size:** from the sizing table in SKILL.md.
 
 Then create the Drive folder `three-man/<project>/`, open `PROJECT.md` from the template, and read `three-man/playbook.md`.
@@ -58,9 +59,9 @@ The builder writes each report to `notes/reports/<NNN>-<slug>.md` and prints it.
 
 Use a new critic chat for every gate, so earlier gates don't color its view.
 
-## Advisor
+## Extra agents
 
-Use it for broad search, big-picture options or agent swarms when the lead thinks it will pay for the relay time. Say which version you used (with or without project access). Check its claims independently before relying on them. Gates belong to the critic, not the advisor.
+One job per agent, one block or file per job. Name the agent in the message to Rafi so he knows where to paste it. When several run at once, send all their prompts in one step, each labelled with the agent's name, and ask him to paste the replies back together. Details: extra-agents.md.
 
 ## Writing under Rafi's name
 

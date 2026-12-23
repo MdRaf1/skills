@@ -13,7 +13,7 @@
 3. **Dedupe** and drop near-copies of past winners.
 4. **Gate each idea.** It passes the rules' pass/fail stage, is buildable in the time with the budget, shows its wow in the first 60 seconds of a demo, and Rafi can defend it.
 5. **Run a pairwise tournament** on the 6 to 12 survivors.
-   - Judges: 2 fresh Claude subagents (rubric and idea cards only), the builder's model in a critic-seat session, and the critic (gate 1, when the run's size includes it).
+   - Judges: 2 fresh Claude subagents (rubric and idea cards only), the builder's model in a critic-seat session, and the critic (gate 1, when the run's size includes it). An independent extra agent may judge too, if it added no ideas.
    - Every pair appears in both orders. Each pick needs one reason.
    - Score = wins. Break ties with the event's tie-break criterion.
    - The session that generated the ideas never judges them, because a generator scoring its own output rates enthusiasm, not fit.
@@ -37,7 +37,7 @@ Cards for judges carry no scores, rankings or lead comments.
 
 ## Spikes
 
-- One spike per shortlisted idea (top 2 or 3), 1 to 4 hours each, run by the builder in `spikes/<name>/`.
+- One spike per shortlisted idea (top 2 or 3), 1 to 4 hours each, run by the builder in `spikes/<name>/`. A repo agent can run the second or third at the same time, in its own worktree, against the same kind of spec (extra-agents.md).
 - The lead writes the spec before the spike, so the pass mark can't move afterwards:
 
 ```

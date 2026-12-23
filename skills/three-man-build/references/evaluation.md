@@ -25,7 +25,7 @@ Its purpose is to rank variants and find the weakest criterion. It does not pred
 
 1. **Rubric:** the event's exact criteria and weights, with the pass/fail stage as a gate.
 2. **Personas:** 3 to 5 from recon (public bios or archetypes tagged `[Synthetic]`), plus a busy generalist who gives the entry three minutes.
-3. **Seats:** 2 or 3 fresh Claude subagents (one persona each, one artifact per call) and the builder's model in a critic-seat session. The critic joins at gate 5.
+3. **Seats:** 2 or 3 fresh Claude subagents (one persona each, one artifact per call) and the builder's model in a critic-seat session. The critic joins at gate 5. Independent extra agents may take a persona each, a new model family first.
 4. **Calibrate once per event.** Give the Claude judges 4 to 6 blind cards from the calibration set. If they rank them wrong, adjust the personas once and retry. If they're still wrong, mark the panel "low confidence" in PROJECT.md.
 5. **Judge prompt rules:** score each criterion 1 to 10 (7 = strong entry, 9 or more = would win); when torn, give the lower score; cite evidence for each score. No access to the plan or the lead's notes.
 6. **Round types:**
