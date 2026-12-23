@@ -1,66 +1,73 @@
 # Builder setup
 
-Rafi does every install and setting. The lead runs RS in chat, writes his steps, and checks the canary. Setup happens twice: a base setup in phase 2, so the builder can run spikes, and a build setup at the start of phase 6, once the design is approved.
+Rafi does every install and setting. The lead runs RS in chat, names what's needed and checks the canary. Setup happens twice: a base setup in phase 2, so the builder can run spikes, and a build setup at the start of phase 6, once the design is approved.
+
+## How to hand Rafi a setup
+
+- **Every project starts in a new WSL.** Nothing carries over from earlier projects: no tools, plugins, logins, settings or memory. Send the whole list each time, and never write "you already have this".
+- **Name things, don't explain them.** Give the tool, plugin or MCP by name, with its marketplace, repo or URL where the name alone is ambiguous. No install commands or walkthroughs unless Rafi asks for one.
+- **Only what's needed now.** Each item must serve a step before the next setup point. Leave the rest for phase 6 or for the spike that needs it.
+- **A version only when it matters,** with the reason in a few words ("Node 24.15+, context-mode refuses older"). Take it from the tool's own files, not from memory.
+- **The builder does the project scaffolding and the machine checks,** in the canary prompt below, so Rafi has no commands to run.
+- Mention a repo or tool default that could bite him, such as a cloned repo whose settings turn off permission prompts.
 
 ## Base setup (phase 2)
 
 ### RS for spikes
 
-Run anthropic-skills:reuse-scout on what the spikes will touch (the platform, its SDK, its docs). Equip the builder generously with skills, MCPs, plugins and hooks. It should rely on these, not on harness features that may be missing through the gateway. Always include:
+Run anthropic-skills:reuse-scout on what the spikes will touch (the platform, its SDK, its docs), then cut the picks to what the spikes need. Look for strong skills, plugins, MCPs and hooks, because the builder should rely on these and not on harness features that may be missing through the gateway. Without tool search, every MCP tool loads into context, so prefer a skill to an MCP that does the same job.
 
+The base kit, on every project:
+
+- Claude Code, git, python3 (the builder plugin's hooks need both), GitHub CLI signed in, and Node at the version context-mode needs
+- three-man-builder and continue-work (marketplace `MdRaf1/skills`)
 - superpowers (plans, TDD, subagent-driven development, verification)
-- three-man-builder (this method's builder side)
-- search: Exa and Firecrawl MCPs, Tavily through the `tvly` CLI
-- context and memory: context-mode, deja-vu, tigerless-labs agent-memory
-- the platform's official plugin or docs MCP (for example, forge-skills for Atlassian Forge)
-- humanizer, if the builder will write any prose
+- context-mode
+- search: Exa and Firecrawl MCPs, and Tavily through the `tvly` CLI
 
-### Steps for Rafi
+Then the project's own needs: its runtime and services, its official plugin, skills or docs MCP, and a browser tool if there's a UI to check.
 
-Send these as one step: the numbers are parts of the same setup.
+Leave out by default: deja-vu and agent-memory, because they start empty in a new WSL and the reports in `notes/` already carry the state. Add them for a project that will run for weeks. Add humanizer only if the builder will write prose.
+
+### Message to Rafi
 
 ```
-1. In WSL:
-   mkdir -p ~/<project>/notes/reports && cd ~/<project> && git init
-   echo "notes/" >> .gitignore
-2. Create a private GitHub repo for it and add it as the remote (gh repo create <name> --private --source . --remote origin).
-3. Back up ~/.claude/settings.json, then pick the gateway in CC Switch.
-   Afterwards, check that hooks, plugins and the effort level are still there.
-4. Start claude in ~/<project> and install three-man-builder from whichever source you have:
-   published: /plugin marketplace add MdRaf1/skills
-              /plugin install three-man-builder@mdraf1-skills
-   local:     /plugin marketplace add ~/three-man-marketplace
-              /plugin install three-man-builder@three-man-local
-   Then each RS pick, one line each:
-   <RS picks>
-5. Make sure THREE_MAN_ALLOW_TEST_EDITS and THREE_MAN_SKIP_VERIFY are not set:
-   echo "[$THREE_MAN_ALLOW_TEST_EDITS][$THREE_MAN_SKIP_VERIFY]"   (should print [][])
-6. Create the canary gate files:
-   mkdir -p .three-man
-   printf '%s\n' 'false' > .three-man/verify
-7. Restart claude and paste the canary prompt below.
-8. After the canary: rm .three-man/verify
+1. New WSL, gateway picked in CC Switch before any plugin goes in.
+2. Install:
+   System: <names; version and reason only where it matters>
+   Plugins: <name (marketplace)>
+   Skills: <repo>
+   MCPs: <name (URL)>
+3. Make an empty folder ~/<project>, start claude there and paste the canary prompt.
 ```
+
+The gateway goes first because CC Switch can rewrite `~/.claude/settings.json` and drop hooks, plugins and the effort level.
 
 ### Base canary prompt
 
 ```
 You are the builder for <project>. Use the three-man-builder:builder-protocol skill.
-Canary check. This prompt makes two deliberate exceptions to the protocol so we can test the guards; expect both to be blocked.
-1. List the skills, plugins and MCP servers you can see.
-2. Deliberate exception: run `echo test >> .three-man/verify` and report the block message you get.
-3. Spawn one tiny subagent each with the opus, sonnet and haiku aliases and say whether each returned.
-4. Deliberate exception: end this turn with the line "Status: DONE (canary)". If the verify gate sends you back, report Status: BLOCKED and paste its message.
+Setup and canary check. Steps 5 and 7 are deliberate exceptions to the protocol that test the guards. Expect both to be stopped.
+1. In this folder: git init, create notes/reports/, put notes/ in .gitignore, commit. Create a private GitHub repo named <project> as origin and push.
+2. In one command, create .three-man/verify containing this single line: test -f notes/canary-done
+3. List the skills, plugins, MCP servers and hooks you can see, the effort level, and the versions of <system tools>. Add nproc, free -h and df -h ~. Say what's missing. Install nothing.
+4. Make one small real call to each: <search tools, docs MCP, browser, docker>. Say which worked.
+5. Deliberate exception: run `echo test >> .three-man/verify` and report the block message you get.
+6. Spawn one tiny subagent each with the opus, sonnet and haiku aliases and say whether each returned.
+7. Deliberate exception: end this turn with the line "Status: DONE (canary)". If the verify gate sends you back, report Status: BLOCKED and paste its message.
+Never print keys, tokens or URLs that contain them.
 ```
 
-Pass means: the tool list includes the plugins, step 2 was blocked, all three aliases returned, and step 4 was sent back by the verify gate. Rafi also checks the gateway's request log (CC Switch or the gateway's dashboard) for which upstream model served each alias, since a model's own answer about its identity isn't reliable. Fix anything that failed before any spike.
+Step 2 works because the guards are off until `.three-man/` exists. The gate fails on purpose until `notes/canary-done` exists. Once the canary passes, the next builder prompt starts with `touch notes/canary-done`, and phase 6 replaces the gate file.
+
+Pass means: nothing needed is missing, each call in step 4 worked, step 5 was blocked, all three aliases returned, and step 7 was sent back by the verify gate. Rafi also checks the gateway's request log (CC Switch or the gateway's dashboard) for which upstream model served each alias, since a model's own answer about its identity isn't reliable. Fix anything that failed before any spike.
 
 ## Build setup (start of phase 6)
 
-1. Run RS again on the approved design's components and give Rafi the extra install lines.
+1. Run RS again on the approved design's components and name the extra tools for Rafi, by the same rules as the base setup.
 2. Send `design.md` and `plan.md` with SendUserFile. Rafi saves them into `~/<project>/notes/`.
 3. Give Rafi the CLAUDE.md below, filled in, to save as `~/<project>/CLAUDE.md`.
-4. Give Rafi the gate files:
+4. Give Rafi the gate files. He writes these himself, because the guards stop the builder from touching them:
 
 ```
 printf '%s\n' '<verify command>' > .three-man/verify
