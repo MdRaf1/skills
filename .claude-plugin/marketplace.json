@@ -45,6 +45,8 @@
       "name": "three-man-builder",
       "description": "Builder side of the three-man method: a builder protocol with raw-output reports, a read-only critic seat, and hooks that stop false 'done' claims and weakened tests.",
       "source": "./plugins/three-man-builder",
+      "strict": false,
+      "version": "1.0.1",
       "category": "productivity",
       "keywords": ["builder", "verification", "tests", "hooks"],
       "homepage": "https://github.com/MdRaf1/skills",
