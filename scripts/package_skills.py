@@ -45,6 +45,7 @@ RESOURCES = {
         "references/design-and-plan.md",
         "references/evaluation.md",
         "references/evidence.md",
+        "references/extra-agents.md",
         "references/ideas-and-spikes.md",
         "references/presentation.md",
         "references/recon.md",

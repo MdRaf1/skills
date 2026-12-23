@@ -1,7 +1,7 @@
 # <Project> (three-man build)
 
 Status: Phase <n> of 9, <name>. <one line>. Updated <date, Dhaka time>.
-Next: <next action> (owner: <Rafi / lead / builder / critic>)
+Next: <next action> (owner: <Rafi / lead / builder / critic / extra agent's name>)
 
 ## Brief
 - Target: <link>
@@ -40,6 +40,10 @@ Odds estimate: <n in m> for <prize> (source, tag)
 - Folder: ~/<project>. Plugins: <...>
 - Verify: `<command>`. Frozen: <globs>
 - Last report: <NNN>, <status>
+
+## Extra agents (this project only)
+| Name | Model family | Repo access (yes / no) | Current job | Status (available / gone, date) |
+|---|---|---|---|---|
 
 ## Files (Drive: three-man/<project>/)
 - Design doc: <link>

@@ -12,7 +12,7 @@ Within 48 hours of submitting, add an entry under "Runs" in `three-man/playbook.
 ### <project> (<event>, <month year>)
 Size: <S/M/L>. Phases run: <list>. Hours: Rafi about <n>, builder about <n>.
 Lead's pick confidence: <n%>. Base-rate odds: <n in m> (<source>). Panel weighted total: <n>.
-Accepted findings by source: fresh subagents <n>, builder <n>, critic <n>, panel <n>.
+Accepted findings by source: fresh subagents <n>, builder <n>, critic <n>, panel <n>, extra agents <n> (how many ran; no names).
 Result: <pending, or the outcome>
 Surprise: <one line>
 ```
